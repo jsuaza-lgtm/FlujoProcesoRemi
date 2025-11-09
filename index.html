@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flujo de Procesos REMI</title>
+  <style>
+    @keyframes gradient-shift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      25% { transform: translateY(-15px) rotate(1deg); }
+      50% { transform: translateY(-20px) rotate(0deg); }
+      75% { transform: translateY(-15px) rotate(-1deg); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { 
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.7);
+      }
+      50% { 
+        transform: scale(1.1);
+        box-shadow: 0 0 0 10px rgba(102, 126, 234, 0);
+      }
+    }
+
+    @keyframes slideInFromLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-50px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { 
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      to { 
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes rotate-logo {
+      0% { transform: translateY(0) scale(1) rotate(0deg); }
+      25% { transform: translateY(-10px) scale(1.05) rotate(2deg); }
+      50% { transform: translateY(-15px) scale(1.08) rotate(0deg); }
+      75% { transform: translateY(-10px) scale(1.05) rotate(-2deg); }
+      100% { transform: translateY(0) scale(1) rotate(0deg); }
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -1000px 0; }
+      100% { background-position: 1000px 0; }
+    }
+
+    @keyframes wave {
+      0%, 100% { transform: translateX(0) translateY(0); }
+      25% { transform: translateX(10px) translateY(-5px); }
+      50% { transform: translateX(0) translateY(-10px); }
+      75% { transform: translateX(-10px) translateY(-5px); }
+    }
+
+    @keyframes glow {
+      0%, 100% { 
+        box-shadow: 0 0 5px rgba(102, 126, 234, 0.5),
+                    0 0 10px rgba(102, 126, 234, 0.3),
+                    0 0 15px rgba(102, 126, 234, 0.2);
+      }
+      50% { 
+        box-shadow: 0 0 10px rgba(102, 126, 234, 0.8),
+                    0 0 20px rgba(102, 126, 234, 0.6),
+                    0 0 30px rgba(102, 126, 234, 0.4);
+      }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 50%, #60a5fa 100%);
+      background-size: 200% 200%;
+      animation: gradient-shift 15s ease infinite;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      overflow: hidden;
+      animation: fadeIn 0.8s ease-out;
+    }
+    
+    .header {
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      color: white;
+      padding: 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+      animation: wave 8s ease-in-out infinite;
+    }
+
+    .header::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      animation: shimmer 3s infinite;
+    }
+
+    .logo {
+      max-width: 700px;
+      height: auto;
+      margin: 0 auto 20px;
+      display: block;
+      animation: rotate-logo 4s ease-in-out infinite;
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 10px 30px rgba(0,0,0,0.3));
+      transition: all 0.3s ease;
+    }
+
+    .logo:hover {
+      animation: bounce 0.6s ease-in-out;
+      filter: drop-shadow(0 15px 40px rgba(30, 60, 114, 0.5));
+    }
+    
+    .header h1 {
+      margin: 0 0 15px 0;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.3;
+      position: relative;
+      z-index: 1;
+      animation: slideUp 0.8s ease-out;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+    }
+    
+    .header p {
+      margin: 0;
+      font-size: 16px;
+      opacity: 0.95;
+      line-height: 1.5;
+      position: relative;
+      z-index: 1;
+      animation: slideUp 1s ease-out;
+    }
+    
+    .content {
+      padding: 40px;
+    }
+    
+    .step {
+      margin-bottom: 40px;
+      border-left: 4px solid #667eea;
+      padding-left: 30px;
+      position: relative;
+      opacity: 0;
+      animation: slideInFromLeft 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      transition: all 0.3s ease;
+    }
+
+    .step:hover {
+      transform: translateX(10px);
+      border-left-color: #764ba2;
+    }
+
+    .step:nth-child(2) { animation-delay: 0.1s; }
+    .step:nth-child(4) { animation-delay: 0.2s; }
+    .step:nth-child(6) { animation-delay: 0.3s; }
+    .step:nth-child(8) { animation-delay: 0.4s; }
+    
+    .step::before {
+      content: '';
+      position: absolute;
+      left: -14px;
+      top: 0;
+      width: 24px;
+      height: 24px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 50%;
+      border: 4px solid white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .step:hover::before {
+      animation: glow 1s ease-in-out infinite;
+    }
+    
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 24px;
+      font-weight: 700;
+      color: #1e3c72;
+      margin-bottom: 15px;
+    }
+    
+    .step-icon {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s ease;
+    }
+
+    .step:hover .step-icon {
+      animation: bounce 0.6s ease-in-out;
+    }
+    
+    .step h3 {
+      color: #2a5298;
+      font-size: 20px;
+      margin: 0 0 15px 0;
+      font-weight: 600;
+    }
+    
+    .step-content {
+      color: #4a5568;
+      line-height: 1.8;
+      font-size: 15px;
+    }
+    
+    .responsible {
+      background: #f7fafc;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-weight: 600;
+      color: #2d3748;
+      border-left: 3px solid #667eea;
+    }
+    
+    .action-list {
+      margin: 15px 0;
+      padding-left: 20px;
+    }
+    
+    .action-list li {
+      margin: 8px 0;
+      color: #4a5568;
+    }
+    
+    .link-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      margin: 15px 0;
+      transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .link-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.6s ease;
+    }
+
+    .link-button:hover::before {
+      left: 100%;
+    }
+    
+    .link-button:hover {
+      transform: translateY(-5px) scale(1.05) rotate(1deg);
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.6);
+    }
+
+    .link-button:active {
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .link-button svg {
+      transition: transform 0.3s ease;
+    }
+
+    .link-button:hover svg {
+      transform: scale(1.2) rotate(10deg);
+    }
+    
+    .status-card {
+      background: white;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 20px 0;
+      transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      transform-origin: left;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .status-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+      transition: left 0.6s ease;
+    }
+
+    .status-card:hover::before {
+      left: 100%;
+    }
+    
+    .status-card:hover {
+      border-color: #667eea;
+      box-shadow: 0 12px 35px rgba(102, 126, 234, 0.3);
+      transform: translateX(15px) scale(1.02);
+    }
+    
+    .status-card.approved {
+      border-color: #48bb78;
+      background: #f0fff4;
+    }
+    
+    .status-card.glossed {
+      border-color: #ed8936;
+      background: #fffaf0;
+    }
+    
+    .status-card.rejected {
+      border-color: #f56565;
+      background: #fff5f5;
+    }
+    
+    .status-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    
+    .status-icon {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      transition: transform 0.3s ease;
+    }
+
+    .status-card:hover .status-icon {
+      animation: bounce 0.6s ease-in-out;
+    }
+    
+    .status-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #2d3748;
+    }
+    
+    .status-card.approved .status-title {
+      color: #22543d;
+    }
+    
+    .status-card.glossed .status-title {
+      color: #7c2d12;
+    }
+    
+    .status-card.rejected .status-title {
+      color: #742a2a;
+    }
+    
+    .important-note {
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      border-left: 4px solid #f59e0b;
+      padding: 20px;
+      border-radius: 8px;
+      margin: 30px 0;
+      animation: pulse 4s ease-in-out infinite;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .important-note::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.1) 0%, transparent 70%);
+      animation: wave 6s ease-in-out infinite;
+    }
+
+    .important-note:hover {
+      animation: none;
+      transform: scale(1.02);
+      box-shadow: 0 8px 25px rgba(245, 158, 11, 0.3);
+    }
+    
+    .important-note h4 {
+      margin: 0 0 12px 0;
+      color: #92400e;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .important-note h4 svg {
+      transition: transform 0.3s ease;
+    }
+
+    .important-note:hover h4 svg {
+      animation: bounce 0.6s ease-in-out;
+    }
+    
+    .important-note p {
+      margin: 0;
+      color: #78350f;
+      line-height: 1.7;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .email-highlight {
+      background: #dbeafe;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 600;
+      color: #1e40af;
+    }
+    
+    .divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #e2e8f0, transparent);
+      margin: 40px 0;
+    }
+
+    .export-button {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: white;
+      padding: 16px 28px;
+      border-radius: 50px;
+      border: none;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      z-index: 1000;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .export-button::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      z-index: -1;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      animation: glow 2s ease-in-out infinite;
+    }
+
+    .export-button:hover::before {
+      opacity: 1;
+    }
+
+    .export-button:hover {
+      transform: translateY(-8px) scale(1.1) rotate(-2deg);
+      box-shadow: 0 12px 40px rgba(16, 185, 129, 0.7);
+    }
+
+    .export-button:active {
+      transform: translateY(-4px) scale(1.05);
+    }
+
+    .export-button svg {
+      width: 24px;
+      height: 24px;
+      transition: transform 0.3s ease;
+    }
+
+    .export-button:hover svg {
+      animation: bounce 0.6s ease-in-out infinite;
+    }
+
+    @media print {
+      .export-button {
+        display: none;
+      }
+      body {
+        background: white;
+        padding: 0;
+        margin: 0;
+      }
+      .container {
+        box-shadow: none;
+        max-width: 100%;
+        margin: 0;
+        border-radius: 0;
+      }
+      .header {
+        padding: 30px 20px;
+        page-break-after: avoid;
+      }
+      .logo {
+        max-width: 400px;
+        margin-bottom: 15px;
+      }
+      .header h1 {
+        font-size: 24px;
+        margin-bottom: 10px;
+      }
+      .header p {
+        font-size: 14px;
+      }
+      .content {
+        padding: 20px 30px;
+      }
+      .step {
+        page-break-inside: avoid;
+        margin-bottom: 25px;
+        padding-left: 25px;
+      }
+      .step-number {
+        font-size: 20px;
+      }
+      .step h3 {
+        font-size: 18px;
+      }
+      .step-content {
+        font-size: 13px;
+        line-height: 1.6;
+      }
+      .divider {
+        margin: 20px 0;
+        page-break-after: avoid;
+      }
+      .status-card {
+        page-break-inside: avoid;
+        margin: 15px 0;
+        padding: 15px;
+      }
+      .status-header {
+        margin-bottom: 8px;
+      }
+      .status-title {
+        font-size: 16px;
+      }
+      .action-list {
+        margin: 10px 0;
+      }
+      .action-list li {
+        font-size: 13px;
+        margin: 5px 0;
+      }
+      .link-button {
+        border: 2px solid #667eea;
+        page-break-inside: avoid;
+        padding: 10px 20px;
+        margin: 10px 0;
+        display: inline-block;
+      }
+      a[href]:after {
+        content: " (" attr(href) ")";
+        font-size: 10px;
+        color: #666;
+        font-weight: normal;
+      }
+      .link-button:after {
+        display: block;
+        margin-top: 5px;
+        word-break: break-all;
+      }
+      .important-note {
+        page-break-inside: avoid;
+        margin: 20px 0;
+        padding: 15px;
+      }
+      .important-note h4 {
+        font-size: 16px;
+        margin-bottom: 8px;
+      }
+      .important-note p {
+        font-size: 13px;
+      }
+      .responsible {
+        padding: 10px 14px;
+        margin: 10px 0;
+      }
+      .step::before {
+        animation: none;
+      }
+      * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/5/5d/Keralty_logo.svg" alt="Centros Médicos Colsanitas" class="logo">
+      <h1>Flujo de Proceso – Radicación REMI</h1>
+      <p>Contrato de interdependencia entre Centros Médicos Colsanitas y Clínica Colsanitas<br>
+        Servicios: Imagenología y Laboratorio</p>
+    </div>
+
+    <div class="content">
+      <!-- Paso 1 -->
+      <div class="step">
+        <div class="step-number">
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#667eea" stroke-width="2">
+              <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+          </div>
+          <span>Recepción de Facturas – Registro Inicial</span>
+        </div>
+        <div class="responsible"><strong>Responsable:</strong> Centro Médico Colsanitas</div>
+        <div class="step-content">
+          <p><strong>Acción:</strong> El Centro Médico debe registrar la factura mediante el siguiente formulario:</p>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSeQX6VJj5ouvF_X4vmKWij8YcVpzCwp0l40zG13ISopeuV2dw/viewform" target="_blank" rel="noopener noreferrer" class="link-button">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            Formulario de Recepción de Facturas
+          </a>
+          <p><strong>Resultado:</strong></p>
+          <ul class="action-list">
+            <li>Se genera un correo de recepción automática al remitente</li>
+            <li>Se asigna un ID único de radicación, que identifica el proceso durante toda la gestión</li>
+            <li>El registro queda disponible para el equipo de Cuentas Médicas</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Paso 2 -->
+      <div class="step">
+        <div class="step-number">
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#667eea" stroke-width="2">
+              <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+            </svg>
+          </div>
+          <span>Revisión Técnica y Administrativa</span>
+        </div>
+        <div class="responsible"><strong>Responsable:</strong> Equipo de Cuentas Médicas – Centros Médicos Colsanitas</div>
+        <div class="step-content">
+          <p><strong>Acción:</strong> Se revisan las facturas recibidas, validando los siguientes aspectos:</p>
+          <ul class="action-list">
+            <li>Estructura tecnológica (archivos XML y detallado de factura)</li>
+            <li>Correspondencia de valores y coincidencia entre factura y soportes</li>
+            <li>Tarifas según el anexo de servicios entre ambas entidades</li>
+          </ul>
+          <p><strong>Resultado:</strong> Una vez validada la información, se notifica al remitente por correo electrónico, haciendo referencia al ID inicial. La revisión podrá arrojar uno de los siguientes tres estados:</p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Paso 3 -->
+      <div class="step">
+        <div class="step-number">
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#667eea" stroke-width="2">
+              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <span>Estados del Proceso</span>
+        </div>
+        <div class="step-content">
+          <!-- Estado Radicado -->
+          <div class="status-card approved">
+            <div class="status-header">
+              <div class="status-icon">✅</div>
+              <div class="status-title">RADICADO</div>
+            </div>
+            <p><strong>Significado:</strong> La factura cumple con todos los requisitos técnicos, administrativos y tarifarios.</p>
+            <p><strong>Acción siguiente:</strong></p>
+            <ul class="action-list">
+              <li>La factura se remite al proceso de pago sin ningún inconveniente</li>
+              <li>No requiere corrección ni nueva radicación</li>
+            </ul>
+          </div>
+
+          <!-- Estado Glosado -->
+          <div class="status-card glossed">
+            <div class="status-header">
+              <div class="status-icon">⚠️</div>
+              <div class="status-title">GLOSADO</div>
+            </div>
+            <p><strong>Significado:</strong> Se identifican diferencias entre los valores facturados y las tarifas acordadas según el anexo del contrato.</p>
+            <p><strong>Acción siguiente:</strong></p>
+            <ul class="action-list">
+              <li>El facturador debe generar una Nota Crédito (NC) por el valor glosado notificado según el correo</li>
+              <li>Posteriormente, deberá radicar nuevamente la factura ajustada mediante el siguiente formulario:</li>
+            </ul>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSdf3EgHgP8LcVr-5TdPAfOuWNzr-2BsaHf6Zi6AzkoUzDPK2w/viewform" target="_blank" rel="noopener noreferrer" class="link-button">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              Formulario de Notas Crédito
+            </a>
+          </div>
+
+          <!-- Estado Devuelto -->
+          <div class="status-card rejected">
+            <div class="status-header">
+              <div class="status-icon">❌</div>
+              <div class="status-title">DEVUELTO</div>
+            </div>
+            <p><strong>Significado:</strong> La factura no cumple con la estructura tecnológica o administrativa, por ejemplo:</p>
+            <ul class="action-list">
+              <li>El archivo XML no fue recibido</li>
+              <li>El archivo detallado no cumple con el formato exigido</li>
+              <li>Los valores de cargos no coinciden con el valor total de la factura</li>
+            </ul>
+            <p><strong>Acción siguiente:</strong></p>
+            <ul class="action-list">
+              <li>El facturador deberá corregir los errores informados y volver a cargar la factura mediante el mismo formulario inicial de recepción</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Paso 4 -->
+      <div class="step">
+        <div class="step-number">
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#667eea" stroke-width="2">
+              <path d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" />
+            </svg>
+          </div>
+          <span>Flujo Formulario NC (Notas Crédito)</span>
+        </div>
+        <div class="step-content">
+          <p>Para la recepción de las notas crédito deberán ser notificadas mediante este formulario:</p>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSdf3EgHgP8LcVr-5TdPAfOuWNzr-2BsaHf6Zi6AzkoUzDPK2w/viewform" target="_blank" rel="noopener noreferrer" class="link-button">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            Formulario de Notas Crédito
+          </a>
+          <p><strong>Funcionamiento:</strong></p>
+          <ul class="action-list">
+            <li>El sistema envía un comprobante de recibido con un ID único</li>
+            <li>Será auditado por el equipo de Centros Médicos</li>
+            <li>Después de cumplir todas las validaciones tecnológicas, será enviado un correo de confirmación</li>
+          </ul>
+          <p><strong>Estados posibles:</strong></p>
+          <div class="status-card approved">
+            <div class="status-header">
+              <div class="status-icon">✅</div>
+              <div class="status-title">RADICADO</div>
+            </div>
+            <p>Cumple con todos los requisitos</p>
+          </div>
+          <div class="status-card rejected">
+            <div class="status-header">
+              <div class="status-icon">❌</div>
+              <div class="status-title">DEVUELTO</div>
+            </div>
+            <p>No cumple con los requisitos y tiene que volverse a recepcionar en el formulario de las NC</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nota Importante -->
+      <div class="important-note">
+        <h4>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+          Nota Importante
+        </h4>
+        <p>Tanto para la recepción de los documentos ya sea factura electrónica o nota crédito, por favor asegúrese que el XML haya viajado correctamente al correo <span class="email-highlight">impuestososi@colsanitas.com</span></p>
+      </div>
+    </div>
+  </div>
+
+  <button class="export-button" onclick="exportToPDF()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+      <polyline points="7 10 12 15 17 10"></polyline>
+      <line x1="12" y1="15" x2="12" y2="3"></line>
+    </svg>
+    Descargar PDF
+  </button>
+
+  <script>
+    function exportToPDF() {
+      window.print();
+    }
+  </script>
+</body>
+</html>
